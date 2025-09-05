@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Attendance System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📱 Smart Attendance System</h1>
+        
+        <!-- QR Generator Section -->
+        <div class="qr-generator-section">
+            <h2>🔧 Generate Student QR Codes</h2>
+            <div class="qr-gen-controls">
+                <input type="text" id="qr-text" placeholder="Enter student name">
+                <button onclick="generateQR()">Generate QR Code</button>
+                <button onclick="generateBulkQR()">Generate 5 Demo QRs</button>
+            </div>
+            <div id="qr-output" class="qr-display"></div>
+        </div>
+
+        <!-- QR Scanner Section -->
+        <div class="scanner-section">
+            <h2>📷 Scan QR Code</h2>
+            <div id="qr-reader"></div>
+            <div id="qr-reader-results"></div>
+        </div>
+
+        <!-- Manual Entry Section -->
+        <div class="manual-section">
+            <h2>✏️ Manual Entry</h2>
+            <input type="text" id="student-name" placeholder="Enter student name">
+            <button onclick="markManualAttendance()">Mark Present</button>
+        </div>
+
+        <!-- Attendance List -->
+        <div class="attendance-section">
+            <h2>📊 Present Students (<span id="attendance-count">0</span>)</h2>
+            <div id="attendance-list"></div>
+            <div class="controls">
+                <button onclick="exportAttendance()">📊 Export CSV</button>
+                <button onclick="clearAttendance()">🗑️ Clear All</button>
+                <button onclick="addDemoStudents()">👥 Add Demo Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include QR Code Libraries -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
